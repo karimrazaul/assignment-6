@@ -35,6 +35,14 @@ document.getElementById('get-btn').addEventListener('click', function(){
   
 
 })
+function removeActiveClass(){
+  const activeButtons =document.getElementsByClassName('active');
+  for(let btn of activeButtons){
+    btn.classList.remove('active');
+  }
+  
+}
+
 
 function loadWord(){
   fetch('https://openapi.programming-hero.com/api/level/5')
@@ -46,12 +54,39 @@ function loadWord(){
 //   "level_no": 2,
 //   "lessonName": "Everyday Words"
 // }
+const details =(cardId)=>{
+  console.log(cardId);
+  const url= `https://openapi.programming-hero.com/api/word/${cardId}`;
+  fetch(url)
+  .then((res)=>res.json())
+  .then((data)=> dataDetails(data.data))
+}
+const dataDetails = (data) => {
+  console.log(data)
+  document.getElementById('data_details').showModal();
+  const detailsContainer =document.getElementById('details_container')
+  detailsContainer.innerHTML =`
+
+ <div class="card w-96 bg-base-100 card-xl shadow-sm">
+  <div class="card-body">
+    <h2 class="card-title">${data.word}</h2>
+    <p>${data.আগ্রহী}</p>
+    <p>${data.meaning}</p>
+    
+    <div class="justify-end card-actions">
+      <button class="btn btn-primary">Buy Now</button>
+    </div>
+  </div>
+</div>
+  `
+}
 
 function loadCategories (){
   
   fetch('https://openapi.programming-hero.com/api/levels/all')
   .then((res)=>res.json())
   .then((data)=>displayLessons(data.data))
+  
 }
 
 const loadData =(level_no)=>{
@@ -60,7 +95,14 @@ const loadData =(level_no)=>{
   console.log(url)
   fetch(url)
   .then((res)=> res.json())
-  .then((data) => displayData(data.data))
+  .then((data) => {
+    removeActiveClass();
+
+    const clickedButton = document.getElementById(`btn-${level_no}`);
+    clickedButton.classList.add('active')
+    
+    displayData(data.data);
+  })
 
 }
 function displayLessons(data){
@@ -68,7 +110,8 @@ function displayLessons(data){
   for(let dat of data){
     const lessonDiv = document.createElement('div');
     lessonDiv.innerHTML =`
-    <button onclick='loadData(${dat.level_no})' class="btn hover:bg-[#422AD5] hover:text-white"><img src="assets/fa-book-open.png" alt="">${dat.level_no}</button>
+    <button id='btn-${dat.level_no}' onclick='loadData(${dat.level_no})' class="btn hover:bg-[#422AD5] hover:text-white text-[#422AD5]"><img class='hover_img' src="assets/fa-book-open.png" alt="">
+   Lesson- ${dat.level_no} </button>
     `;
     lessonBtn.append(lessonDiv)
   }
@@ -103,18 +146,18 @@ const displayData=(datas)=>{
 
   datas.forEach(data=>{
     
-    console.log(data)
+    // console.log(data)
     const dataCard =document.createElement('word')
     dataCard.innerHTML=`
 
-    <div class="card bg-neutral text-neutral-content w-96">
-      <div class="card-body items-center text-center">
+    <div class="card bg-slate-100 text-black border-none rounded-xl  w-120 h-60">
+      <div class="card-body items-center text-center ">
         <h2 class="card-title text-xl">${data.word}</h2>
         <p>${data.meaning}</p>
         <br>
         <p class="text-xl">${data.pronunciation}</p>
-        <div class="card-actions justify-end gap-38">
-          <button class="btn btn-primary"><i class="fa-solid fa-circle-info"></i></button>
+        <div class="card-actions justify-end gap-68">
+          <button onclick= details('${data.id}') class="btn btn-primary"><i class="fa-solid fa-circle-info"></i></button>
           <button class="btn btn-ghost"><i class="fa-solid fa-volume-high"></i></button>
         </div>
       </div>
