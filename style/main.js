@@ -53,12 +53,22 @@ function loadCategories (){
   .then((res)=>res.json())
   .then((data)=>displayLessons(data.data))
 }
+
+const loadData =(level_no)=>{
+  
+  const url=`https://openapi.programming-hero.com/api/level/${level_no}`
+  console.log(url)
+  fetch(url)
+  .then((res)=> res.json())
+  .then((data) => displayData(data.data))
+
+}
 function displayLessons(data){
   const lessonBtn = document.getElementById('lesson-btn');
   for(let dat of data){
     const lessonDiv = document.createElement('div');
     lessonDiv.innerHTML =`
-    <button class="btn hover:bg-[#422AD5] hover:text-white"><img src="assets/fa-book-open.png" alt="">${dat.level_no}</button>
+    <button onclick='loadData(${dat.level_no})' class="btn hover:bg-[#422AD5] hover:text-white"><img src="assets/fa-book-open.png" alt="">${dat.level_no}</button>
     `;
     lessonBtn.append(lessonDiv)
   }
@@ -76,7 +86,23 @@ function displayLessons(data){
 
 const displayData=(datas)=>{
   const cardContainer =document.getElementById('card-container');
+
+  cardContainer.innerHTML='';
+
+  if(datas.length==0){
+    cardContainer.innerHTML=`
+    <div class="col-span-full flex flex-col justify-center items-center py-20 ">
+      <img class="w-[120px]" src="assets/alert-error.png" alt="">
+      <p>এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।</p>
+      <h2 class="text-3xl font-bold">নেক্সট Lesson এ যান</h2>
+    </div>
+    `
+    return;
+
+  }
+
   datas.forEach(data=>{
+    
     console.log(data)
     const dataCard =document.createElement('word')
     dataCard.innerHTML=`
@@ -102,4 +128,4 @@ const displayData=(datas)=>{
 
 
 loadCategories();
-loadWord();
+// loadWord();
