@@ -19,7 +19,7 @@ document.getElementById('get-btn').addEventListener('click', function(){
    
   if(name===name){
     if(convertedPin===123456){
-      document.getElementById('faq-text').style.display ='none';
+      document.getElementById('faq-text').style.display ='block';
       document.getElementById('easy').style.display = 'none';
       document.getElementById('learn').style.display = 'block';
       document.getElementById('lesson').style.display = 'block';
@@ -43,8 +43,17 @@ function removeActiveClass(){
   
 }
 
+const showLoader =() =>{
+  document.getElementById('loader').classList.remove('hidden')
+  document.getElementById('lesson-btn').classList.add('hidden')
+}
+const hideLoader =() =>{
+  document.getElementById('loader').classList.add('hidden')
+  document.getElementById('lesson-btn').classList.remove('hidden')
+}
 
 function loadWord(){
+  
   fetch('https://openapi.programming-hero.com/api/level/5')
   .then((response) =>response.json())
   .then(data=> displayData(data.data))
@@ -55,23 +64,26 @@ function loadWord(){
 //   "lessonName": "Everyday Words"
 // }
 const details =(cardId)=>{
-  console.log(cardId);
+  
+  // console.log(cardId);
   const url= `https://openapi.programming-hero.com/api/word/${cardId}`;
   fetch(url)
   .then((res)=>res.json())
   .then((data)=> dataDetails(data.data))
 }
 const dataDetails = (data) => {
-  console.log(data)
+  // console.log(data)
   document.getElementById('data_details').showModal();
   const detailsContainer =document.getElementById('details_container')
   detailsContainer.innerHTML =`
 
  <div class="card w-96 bg-base-100 card-xl shadow-sm">
   <div class="card-body">
-    <h2 class="card-title">${data.word}</h2>
-    <p>${data.আগ্রহী}</p>
+    <h2 class="card-title">${data.word}  ${data.pronunciation}</h2>
+    
     <p>${data.meaning}</p>
+    <p>${data.sentence}</p>
+    <p>${data.synonymes}</p>
     
     <div class="justify-end card-actions">
       <button class="btn btn-primary">Buy Now</button>
@@ -90,9 +102,10 @@ function loadCategories (){
 }
 
 const loadData =(level_no)=>{
-  
+
+  showLoader();
   const url=`https://openapi.programming-hero.com/api/level/${level_no}`
-  console.log(url)
+  // console.log(url)
   fetch(url)
   .then((res)=> res.json())
   .then((data) => {
@@ -105,6 +118,7 @@ const loadData =(level_no)=>{
   })
 
 }
+
 function displayLessons(data){
   const lessonBtn = document.getElementById('lesson-btn');
   for(let dat of data){
@@ -115,6 +129,7 @@ function displayLessons(data){
     `;
     lessonBtn.append(lessonDiv)
   }
+  
 
 }
 
@@ -140,6 +155,7 @@ const displayData=(datas)=>{
       <h2 class="text-3xl font-bold">নেক্সট Lesson এ যান</h2>
     </div>
     `
+    hideLoader()
     return;
 
   }
@@ -166,6 +182,7 @@ const displayData=(datas)=>{
     `;
     cardContainer.append(dataCard);
   })
+  hideLoader();
 
 }
 
