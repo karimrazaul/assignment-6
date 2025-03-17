@@ -9,16 +9,14 @@
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
 <script src="https://kit.fontawesome.com/38f0d7b24a.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="./style.css">
 
 <style>
   .active{
     background-color: blue;
     color: white;
   }
-  .hover_img{
-    color: white;
-    
-  }
+ 
 </style>
 
 
@@ -32,9 +30,9 @@
         <p>জানালা</p>
       </div>
       <div class="flex gap-5">
-        <button id="faq-btn" class="btn border-[#422AD5] text-[#422AD5]"><img src="assets/fa-circle-question.png" alt=""> FAQ</button>
-        <button id="learn-btn" class="btn border-[#422AD5] text-[#422AD5]"><img src="assets/fa-book-open.png" alt=""> Learn</button>
-        <button class="btn border-[#422AD5] text-[#422AD5]"><img src="assets/fa-arrow-right-from-bracket.png" alt=""> Logout</button>
+        <button id="faq-btn" class="btn scroll  hover:bg-[#422AD5] hover:text-white border-[#422AD5] text-[#422AD5]"><i class="fa-regular fa-circle-question"></i> FAQ</button>
+        <button id="learn-btn" class="btn scroll hover:bg-[#422AD5] hover:text-white border-[#422AD5] text-[#422AD5]"><i class="fa-solid fa-book-open"></i> Learn</button>
+        <button id="log-out" class="btn hover:bg-[#422AD5] border-[#422AD5] hover:text-white text-[#422AD5]"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
       </div>
 
     </nav>
@@ -49,17 +47,17 @@
         <br>
         <textarea class="my-5 rounded-md items-center"  placeholder="Enter Login Code (123456)" name="" id="pin" cols="30" rows="2"></textarea>
         <br>
-        <button id="get-btn" class="btn bg-[#422AD5] text-white ">Get Started</button>
+        <button id="get-btn" class="btn  bg-[#422AD5] text-white ">Get Started</button>
       </div>
       <div><img src="assets/hero-student.png" alt=""></div>
     </div>
 
   </section>
-  <section id="learn" class="flex flex-col items-center pt-20 mx-auto w-11/12">
+  <section id="learn" class="flex flex-col items-center pt-24 mx-auto w-11/12">
 
-    <div class="text-4xl font-bold"><h2><span class="text-[#00BCFF]">Let's</span> Learn Vocabularies</h2></div>
+    <div class="text-4xl font-bold text-center"><h2><span class="text-[#00BCFF]">Let's</span> Learn Vocabularies</h2></div>
 
-   <div id="lesson-btn" class="flex gap-5 py-10">
+   <div id="lesson-btn" class="flex gap-5 py-10 items-center justify-center">
     <!-- <button class="btn"><img src="assets/fa-book-open.png" alt=""> Lesson -1</button> -->
     
    </div>
@@ -81,52 +79,53 @@
 
 
 
-  <section id="lesson" class="justify-center flex flex-col items-center w-11/12 mx-auto h-28 bg-slate-200 rounded-xl m-20 ">
+  <section id="lesson" class="justify-center flex flex-col items-center text-center w-11/12 mx-auto h-28 bg-slate-200 rounded-xl m-20 ">
     
       <p class="text-[#79716B]">আপনি এখনো কোন Lesson Select করেননি</p>
     <h2 class=" py-2 text-3xl font-bold">একটি Lesson Select করুন।</h2>
 
   </section>
 
-  <section id="faq-text" class="flex flex-col items-center mx-auto py-24 w-11/12 ">
+  <section id="faq-text" class="scroll-smooth flex flex-col items-center justify-center mx-auto py-24 w-11/12 ">
 
-    <div class="pb-10 text-3xl font-bold"><h2><span class="text-[#00BCFF] ">Frequently</span> Asked Questions</h2></div>
+    <div class="pb-10 text-4xl font-bold items-center text-center"><h2><span class="text-[#00BCFF] ">Frequently</span> Asked Questions</h2></div>
 
     <div class="collapse collapse-plus bg-[#F8F8F8] border border-base-300 w-11/12 my-5">
       <input type="radio" name="my-accordion-3" checked="checked" />
       <div class="collapse-title font-semibold">1. What is the  difference between var, let, and const?</div>
-      <div class="collapse-content text-sm">Click the "Sign Up" button in the top right corner and follow the registration process.</div>
+      <div class="collapse-content text-sm">Var is function-scoped and can be redeclared, let is block-scoped and can be updated, const is block-scoped and cannot be changed.</div>
     </div>
     <div class="collapse collapse-plus bg-[#F8F8F8] w-11/12 border border-base-300 mb-5">
       <input type="radio" name="my-accordion-3" />
       <div class="collapse-title font-semibold">2. What is the difference between map(), forEach(), and filter()?</div>
-      <div class="collapse-content text-sm">Click on "Forgot Password" on the login page and follow the instructions sent to your email.</div>
+      <div class="collapse-content text-sm">map returns a new array by transforming elements, forEach iterates without returning, and filter returns a new array with elements that pass a condition.</div>
     </div>
     <div class="collapse collapse-plus bg-[#F8F8F8] w-11/12 border border-base-300">
       <input type="radio" name="my-accordion-3" />
       <div class="collapse-title font-semibold">3.  What are arrow functions and how they are different from regular functions?</div>
-      <div class="collapse-content text-sm">Go to "My Account" settings and select "Edit Profile" to make changes.</div>
+      <div class="collapse-content text-sm">Arrow functions are a shorter syntax for functions, do not have their own this, arguments, or prototype, making them different from regular functions.</div>
     </div>
     <div class="collapse collapse-plus bg-[#F8F8F8] w-11/12 border border-base-300 my-5">
       <input type="radio" name="my-accordion-3" />
       <div class="collapse-title font-semibold">4. How do JavaScript Promises work?</div>
-      <div class="collapse-content text-sm">Go to "My Account" settings and select "Edit Profile" to make changes.</div>
+      <div class="collapse-content text-sm">JavaScript Promises handle async operations with three states (pending, fulfilled, rejected) and use .then() for success and .catch() for errors.</div>
     </div>
     <div class="collapse collapse-plus bg-[#F8F8F8] w-11/12 border border-base-300">
       <input type="radio" name="my-accordion-3" />
       <div class="collapse-title font-semibold">5.  How does closures work in JavaScript?</div>
-      <div class="collapse-content text-sm">Go to "My Account" settings and select "Edit Profile" to make changes.</div>
+      <div class="collapse-content text-sm">A closure in JavaScript is when a function remembers and accesses variables from its lexical scope, even after the outer function has finished executing.</div>
     </div>
   </section>
-  <footer class="w-11/12 mx-auto flex justify-between py-10">
+
+  <footer id="footer" class="w-11/12 mx-auto flex   justify-between text-end py-10">
     <div>
       <div class="flex font-bold gap-2 items-center">
         <p>English</p>
         <img src="assets/logo.png" alt="">
         <p>জানালা</p>
       </div>
-      <p class="py-3">ইংরেজি শিখুন সহজে</p>
-      <p>Providing ED-Tech Applications since 2025</p>
+      <p class="py-3 text-start">ইংরেজি শিখুন সহজে</p>
+      <p class="text-start">Providing ED-Tech Applications since 2025</p>
     </div>
     <div>
       <p class="text-xl">Follow us</p>
@@ -134,6 +133,7 @@
         <i class="fa-brands fa-facebook"></i>
       <i class="fa-brands fa-youtube px-3"></i>
       <i class="fa-brands fa-instagram"></i>
+      
 
       </div>
     </div>
@@ -149,7 +149,7 @@
     <div class="modal-action">
       <form method="dialog">
         <!-- if there is a button in form, it will close the modal -->
-        <button class="btn">Close</button>
+        <button class="btn bg-[#422AD5] text-white">Complete Learning</button>
       </form>
     </div>
   </div>

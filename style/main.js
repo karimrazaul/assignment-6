@@ -1,40 +1,4 @@
-document.getElementById('faq-btn').addEventListener('click', function(){
-  document.getElementById('faq-text').style.display ='block';
-  document.getElementById('easy').style.display = 'none';
-  document.getElementById('learn').style.display = 'none';
-  document.getElementById('lesson').style.display = 'none';
-})
 
-document.getElementById('learn-btn').addEventListener('click', function(){
-  document.getElementById('learn').style.display ='block';
-  document.getElementById('lesson').style.display = 'block';
-  document.getElementById('easy').style.display = 'none';
-  document.getElementById('faq-text').style.display = 'none';
-})
-
-document.getElementById('get-btn').addEventListener('click', function(){
-  const pin = document.getElementById('pin').value;
-  const convertedPin = parseInt(pin);
-  const name = document.getElementById('name').value;
-   
-  if(name===name){
-    if(convertedPin===123456){
-      document.getElementById('faq-text').style.display ='block';
-      document.getElementById('easy').style.display = 'none';
-      document.getElementById('learn').style.display = 'block';
-      document.getElementById('lesson').style.display = 'block';
-    }
-    else{
-      alert('invalid pin')
-    }
-
-  }
-  else{
-    alert('text')
-  }
-  
-
-})
 function removeActiveClass(){
   const activeButtons =document.getElementsByClassName('active');
   for(let btn of activeButtons){
@@ -79,15 +43,22 @@ const dataDetails = (data) => {
 
  <div class="card w-96 bg-base-100 card-xl shadow-sm">
   <div class="card-body">
-    <h2 class="card-title">${data.word}  ${data.pronunciation}</h2>
+    <h2 class="card-title">${data.word} (<i class="fa-solid fa-microphone"> :</i> ${data. pronunciation} )</h2>
+    <br>
+
     
+    <p class="font-bold">Meaning</p>
     <p>${data.meaning}</p>
+     <br>
+    <p class="font-bold">Example</p>
     <p>${data.sentence}</p>
-    <p>${data.synonymes}</p>
+     <br>
+    <p class="font-bold">সমার্থক শব্দ গুলো</p>
+    <button class="btn">${data.synonyms}</button>
+
+
     
-    <div class="justify-end card-actions">
-      <button class="btn btn-primary">Buy Now</button>
-    </div>
+    
   </div>
 </div>
   `
@@ -124,12 +95,12 @@ function displayLessons(data){
   for(let dat of data){
     const lessonDiv = document.createElement('div');
     lessonDiv.innerHTML =`
-    <button id='btn-${dat.level_no}' onclick='loadData(${dat.level_no})' class="btn hover:bg-[#422AD5] hover:text-white text-[#422AD5]"><img class='hover_img' src="assets/fa-book-open.png" alt="">
+    <button id='btn-${dat.level_no}' onclick='loadData(${dat.level_no})' class=" btn hover:bg-[#422AD5] hover:text-white text-[#422AD5]"><i class="fa-solid fa-book-open"></i>
    Lesson- ${dat.level_no} </button>
     `;
     lessonBtn.append(lessonDiv)
   }
-  
+
 
 }
 
@@ -166,15 +137,18 @@ const displayData=(datas)=>{
     const dataCard =document.createElement('word')
     dataCard.innerHTML=`
 
-    <div class="card bg-slate-100 text-black border-none rounded-xl  w-120 h-60">
+    <div class="card bg-slate-100 text-black border-none rounded-xl  w-120 h-65">
       <div class="card-body items-center text-center ">
-        <h2 class="card-title text-xl">${data.word}</h2>
-        <p>${data.meaning}</p>
+        <h2 class="card-title text-3xl font-bold">${data.word}</h2>
         <br>
-        <p class="text-xl">${data.pronunciation}</p>
-        <div class="card-actions justify-end gap-68">
-          <button onclick= details('${data.id}') class="btn btn-primary"><i class="fa-solid fa-circle-info"></i></button>
-          <button class="btn btn-ghost"><i class="fa-solid fa-volume-high"></i></button>
+        <p class="text-xl font-bold">Meaning / Pronounciation</p>
+        
+        <p class="text-2xl font-bold">"${data.meaning} / ${data.pronunciation}"</p>
+        
+        
+        <div class="card-actions   gap-68 ">
+          <button onclick= details('${data.id}') class="btn btn-ghost bg-slate-200 hover:bg-white "><i class="fa-solid fa-circle-info"></i></button>
+          <button class="btn btn-ghost bg-slate-200 hover:bg-white"><i class="fa-solid fa-volume-high"></i></button>
         </div>
       </div>
     </div>
@@ -189,3 +163,50 @@ const displayData=(datas)=>{
 
 loadCategories();
 // loadWord();
+
+document.getElementById('faq-btn').addEventListener('click', function(){
+  document.getElementById('faq-text').style.display ='block';
+  document.getElementById('easy').style.display = 'none';
+  document.getElementById('learn').style.display = 'none';
+  document.getElementById('lesson').style.display = 'none';
+})
+
+document.getElementById('learn-btn').addEventListener('click', function(){
+  document.getElementById('learn').style.display ='block';
+  document.getElementById('lesson').style.display = 'block';
+  document.getElementById('easy').style.display = 'none';
+  document.getElementById('faq-text').style.display = 'none';
+})
+document.getElementById('log-out').addEventListener('click', function(){
+  document.getElementById('learn').style.display ='none';
+  document.getElementById('lesson').style.display = 'none';
+  document.getElementById('easy').style.display = 'block';
+  document.getElementById('faq-text').style.display = 'none';
+  document.getElementById('footer').style.display = 'block';
+})
+
+document.getElementById('get-btn').addEventListener('click', function(){
+  const pin = document.getElementById('pin').value;
+  const convertedPin = parseInt(pin);
+  const name = document.getElementById('name').value;
+   
+  if(name===name){
+    
+    if(convertedPin===123456){
+      document.getElementById('faq-text').style.display ='block';
+      document.getElementById('easy').style.display = 'none';
+      document.getElementById('learn').style.display = 'block';
+      document.getElementById('lesson').style.display = 'block';
+      
+    }
+    else{
+      alert('Enter valid pin')
+    }
+
+  }
+  else{
+    alert('Enter your name')
+  }
+  
+
+})
